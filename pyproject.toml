@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "plotandfilter"
+version = "0.1.0"
+description = "PlotAndFilteris an interactive tool designed to streamline the process of selecting rows from a DataFrame. By plotting each row and presenting it to the user, this tool allows for an intuitive and visual approach to data filtering."
+authors = ["Bram Cuyx <bram.cuyx@vliz.be>"]
+readme = "README.md"
+package-mode = true
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
