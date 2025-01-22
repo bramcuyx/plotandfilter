@@ -1,5 +1,3 @@
-import pandas as pd
-import matplotlib.pyplot as plt
 
 def interactive_row_filter(df, plot_func):
     """
@@ -7,7 +5,7 @@ def interactive_row_filter(df, plot_func):
     allows the user to decide whether to keep the row or skip it.
 
     Args:
-        df (pd.DataFrame): The input dataframe.
+        df (pandas.DataFrame): The input dataframe.
         plot_func (function): A function that takes a row of the dataframe as input and makes an appropriate plot. 
 
     Returns:
