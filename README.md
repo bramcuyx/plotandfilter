@@ -9,7 +9,7 @@ PlotAndFilter is an interactive tool designed to streamline the process of selec
 With `poetry`:
 
 ```bash
-git clone <your-repo-url>
+git clone git@github.com:bramcuyx/plotandfilter.git
 cd plotandfilter
 poetry install
 ```
@@ -17,7 +17,7 @@ poetry install
 With `uv`:
 
 ```bash
-git clone <your-repo-url>
+git clone git@github.com:bramcuyx/plotandfilter.git
 cd plotandfilter
 uv sync --extra dev
 ```
