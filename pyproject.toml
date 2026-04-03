@@ -1,13 +1,36 @@
 [tool.poetry]
 name = "plotandfilter"
 version = "0.1.0"
-description = "PlotAndFilteris an interactive tool designed to streamline the process of selecting rows from a DataFrame. By plotting each row and presenting it to the user, this tool allows for an intuitive and visual approach to data filtering."
+description = "PlotAndFilter is an interactive tool designed to streamline the process of selecting rows from a DataFrame. By plotting each row and presenting it to the user, this tool allows for an intuitive and visual approach to data filtering."
 authors = ["Bram Cuyx <bram.cuyx@vliz.be>"]
 readme = "README.md"
 package-mode = true
 
-[tool.poetry.dependencies]
-python = ">=3.10"
+[project]
+name = "plotandfilter"
+version = "0.1.0"
+description = "PlotAndFilter is an interactive tool designed to streamline the process of selecting rows from a DataFrame. By plotting each row and presenting it to the user, this tool allows for an intuitive and visual approach to data filtering."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Bram Cuyx", email = "bram.cuyx@vliz.be" }]
+dependencies = [
+	"pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+	"pre-commit>=3.7",
+	"black>=24.4",
+	"isort>=5.13",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
 
 
 
