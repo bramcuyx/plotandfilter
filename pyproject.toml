@@ -23,6 +23,9 @@ dev = [
 	"black>=24.4",
 	"isort>=5.13",
 ]
+notebook = [
+	"ipympl>=0.9",
+]
 
 [tool.black]
 line-length = 88

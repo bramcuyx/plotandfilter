@@ -44,7 +44,7 @@ Import the function and pass a simple plotting callback:
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from plotandfilter.plotandfilter import interactive_row_filter
+from plotandfilter import interactive_row_filter
 
 
 def plot_row(row: pd.Series) -> None:
@@ -61,6 +61,47 @@ print(filtered_df)
 
 Notes:
 - Input `y` to keep a row, `n` to skip it, or `stop` to finish early.
+
+### Button-based filtering in VS Code
+
+Install the notebook extra:
+
+```bash
+pip install "plotandfilter[notebook]"
+```
+
+In the VS Code Interactive Window, enable the widget backend before plotting:
+
+```python
+%matplotlib widget
+```
+
+The callback must return a Matplotlib figure instead of calling `plt.show()`.
+Use `await` to run the button-based filter:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.figure import Figure
+
+from plotandfilter import interactive_row_filter_with_buttons
+
+
+df = pd.DataFrame({"a": [1, 2, 3], "b": [3, 2, 1]})
+
+
+def plot_row(row: pd.Series) -> Figure:
+    fig, ax = plt.subplots()
+    ax.plot(row.values)
+    ax.set_title("Row")
+    return fig
+
+
+filtered_df = await interactive_row_filter_with_buttons(df, plot_row)
+```
+
+Each plot has **Keep**, **Skip**, and **Stop** buttons. Closing the plot stops
+filtering and returns the rows kept so far.
 
 ## Development
 
